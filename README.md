@@ -21,4 +21,4 @@ Upload the contents of this folder to your domain's web root. `404.html` assumes
 Saved per browser and device. Use **Back up** regularly. Keep the key `gamenight.v1` so saved games still load.
 
 ## Roadmap
-Database and profiles, offline support, friends and voting, trading card and video games, Steam sync.
+Database and profiles, offline support, friends and voting, trading card and video games, Steam sync, library of well known games, recommendations on games you may like.
