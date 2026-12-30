@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Game Night Picker</title>
+<meta name="description" content="Pick tonight’s board game by players and time.">
+<meta name="theme-color" content="#3b3fb6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+<!-- DEV NOTE: Three "screens". The bottom bar shows one at a time. -->
+<section id="pick">
+  <h1>What are we playing?</h1>
+  <div class="row">
+    <label>Players<input id="players" type="number" inputmode="numeric" min="1" value="4"></label>
+    <label>Time<select id="time"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="999">All night</option></select></label>
+  </div>
+  <div class="row">
+    <label>Max difficulty<select id="diff"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+    <label>Type<select id="type"></select></label>
+  </div>
+  <label><input id="drink" type="checkbox"> Drinking games only</label>
+  <button class="primary" id="go">Pick a game</button>
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section id="games" hidden>
+  <h1>My games</h1>
+  <form id="form">
+    <label>Name<input name="name" required></label>
+    <div class="row">
+      <label>Min players<input name="min" type="number" inputmode="numeric" min="1" value="2" required></label>
+      <label>Max players<input name="max" type="number" inputmode="numeric" min="1" value="4" required></label>
+    </div>
+    <div class="row">
+      <label>Minutes<input name="minutes" type="number" inputmode="numeric" min="1" value="45" required></label>
+      <label>Difficulty (1-5)<input name="difficulty" type="number" inputmode="numeric" min="1" max="5" value="2" required></label>
+    </div>
+    <label>Type<select name="type"></select></label>
+    <label><input name="drinking" type="checkbox"> Drinking game</label>
+    <button class="primary" id="save">Add game</button>
+  </form>
+  <ul id="list"></ul>
+  <div class="row"><button id="export">Back up</button><button id="import">Restore</button></div>
+  <input id="file" type="file" accept=".json" hidden>
+</section>
+
+<section id="history" hidden>
+  <h1>Last played</h1>
+  <ul id="log"></ul>
+</section>
+</main>
+<nav>
+  <button data-tab="pick" aria-current="page">Pick</button>
+  <button data-tab="games">My games</button>
+  <button data-tab="history">History</button>
+</nav>
+
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

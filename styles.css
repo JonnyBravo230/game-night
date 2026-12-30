@@ -1,0 +1,31 @@
+/* DEV NOTE: Theme. Change colors here; the second block handles dark mode. */
+:root{color-scheme:light;--bg:#eef1f7;--card:#fff;--ink:#1d2147;--muted:#5b6080;--line:#cdd2e3;--main:#3b3fb6;--on:#fff;--pop:#ffc53d;--popink:#1d2147}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14162b;--card:#20233f;--ink:#eef0ff;--muted:#a9aecf;--line:#3a3e63;--main:#8d92ff;--on:#14162b}}
+*{box-sizing:border-box}
+/* DEV NOTE: Page layout; safe-area keeps content clear of the iPhone notch */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(84px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:auto}
+h1{font-size:1.7rem;margin:20px 0 14px}
+/* DEV NOTE: Form fields and buttons, sized for thumbs */
+label{display:block;font-weight:600;margin:12px 0 4px}
+/* 16px inputs stop iPhone from zooming in when tapped */
+input,select,button{font:inherit;color:inherit;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 12px}
+input,select{width:100%}
+input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle}
+button{cursor:pointer;font-weight:600}
+.primary{width:100%;margin-top:18px;background:var(--main);color:var(--on);border:0;min-height:56px;font-size:1.15rem}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+/* The "game box" that reveals the pick */
+.box{margin-top:18px;background:var(--pop);color:var(--popink);border-radius:6px;padding:22px 18px;box-shadow:6px 6px 0 var(--main);text-align:center}
+.box h2{font-size:2rem;line-height:1.15;margin:0 0 6px;overflow-wrap:anywhere}
+.box button{background:#fff;color:var(--popink);margin:12px 4px 0}
+/* DEV NOTE: Game list and history rows */
+ul{list-style:none;padding:0}
+li{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+li div{flex:1;min-width:0;overflow-wrap:anywhere}
+small{display:block;color:var(--muted)}
+/* DEV NOTE: Bottom tab bar */
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:170px}
+nav [aria-current]{background:var(--main);color:var(--on)}
+[hidden]{display:none!important}
