@@ -1,0 +1,3 @@
+# Keeps the prototype out of search results (not a security measure)
+User-agent: *
+Disallow: /
